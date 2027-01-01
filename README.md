@@ -19,6 +19,14 @@ shape its land, draw countries, provinces, rivers and towns, and submit it. The 
 picture of it). Every country in a proposed map is named "Unknownia"; countries are named through change
 proposals once the map is live. Merging the pull request publishes the map.
 
+## Town lists
+
+`towns/<name>.json` lists each country's towns (capital first, then largest first) for the game, which
+reads `https://raw.githubusercontent.com/hankhank10/lawmaker-map-data/main/towns/<name>.json`. Countries
+are keyed by their map name, which is their game slug; removed towns and "Unknownia" countries are left
+out. The files are generated: the `Build town lists` workflow rebuilds them whenever a `.map` changes on
+`main`, or run `python3 tools/build_towns.py` by hand. Don't edit them.
+
 ## Notes
 
 - `.map` files are CRLF-delimited and must be stored byte-for-byte; `.gitattributes` marks them as
